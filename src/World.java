@@ -1,14 +1,22 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
-import java.security.KeyPair;
 import java.util.ArrayList;
 import java.lang.Math;
 
 public class World {
-
-    public ArrayList<Aeroport> list=new ArrayList<Aeroport>(); //Liste qui va contenir l'ensemble des aeroports de notre monde
+/*
+Cette classe représente le monde, contenant l'ensemble des aeroports de la planète
+ */
+    private ArrayList<Aeroport> list=new ArrayList<Aeroport>(); //Liste qui va contenir l'ensemble des aeroports de notre monde
 
     public World (String fileName){
+        /*
+        Initialise le monde
+        Args :
+            - fileName : Chemin du fichier csv contenant les données de tous les aeroports
+        Returns :
+            - aucun
+         */
         try {
             BufferedReader buf = new BufferedReader(new FileReader(fileName)); //Lecture du fichier c
             String s = buf.readLine();
@@ -30,6 +38,13 @@ public class World {
     }
 
     public Aeroport findByCode(String code){
+        /*
+        Permet de selectionner un aeroport par son cote IATA
+        Args :
+            - code : code IATA de l'aéroport a selectionner
+        Returns :
+            - L'objet Aéroport correspondant au code IATA
+         */
         for (Aeroport a : list) {
             if( a.getIATA().equals(code)){
                 return a;
@@ -39,16 +54,26 @@ public class World {
     }
 
     public Aeroport findNearestAirport(double longitude, double latitude) {
+        /*
+        Renvoie l'aéroport le plus proche du point gps entré en paramètre
+        Args :
+            - longitude (double) : longitude du point GPS choisi
+            - latitude (double) : latitude du point GPS choisi
+        Returns :
+            - L'objet Aéroport calculé comme le plus proche du point GPS entré en paramètre
+         */
         double lowest_norme = Double.MAX_VALUE;
         Aeroport nearest_airport = null;
 
-        // Conversion des coordonnées en radians
+        // conversion des coordonnées en radians
         double lat_rad = Math.toRadians(latitude);
         double lon_rad = Math.toRadians(longitude);
 
         for (Aeroport a : list) {
             double airport_lat = Math.toRadians(a.getLatitude());
             double airport_lon = Math.toRadians(a.getLongitude());
+
+            // calcul de la norme :
             double norme = Math.pow(airport_lat - lat_rad, 2) + Math.pow((airport_lon - lon_rad) * Math.cos((airport_lat + lat_rad) / 2), 2);
             if (norme < lowest_norme) {
                 lowest_norme = norme;
@@ -60,6 +85,13 @@ public class World {
 
 
     public ArrayList<Aeroport> getList() {
+        /*
+        Retourne la liste d'aéroports
+        Args :
+            - aucun
+        Returns :
+            - liste d'aéroports
+         */
         return list;
     }
 
